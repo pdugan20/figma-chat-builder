@@ -23,9 +23,31 @@ const CANONICAL_RENOVATE = `{
   "packageRules": [
     {
       "matchManagers": ["npm"],
+      "matchDepTypes": ["dependencies", "devDependencies"],
       "matchUpdateTypes": ["patch", "minor"],
       "matchCurrentVersion": ">=1.0.0",
+      "dependencyDashboardApproval": false,
       "automerge": true
+    },
+    {
+      "matchDepTypes": ["overrides", "engines", "packageManager"],
+      "automerge": false,
+      "dependencyDashboardApproval": true
+    },
+    {
+      "matchPackageNames": ["@tailwindcss/postcss", "jest", "jest-environment-jsdom", "knip", "tailwindcss"],
+      "automerge": false,
+      "dependencyDashboardApproval": true
+    },
+    {
+      "matchPackageNames": ["@anthropic-ai/sdk"],
+      "automerge": false,
+      "dependencyDashboardApproval": true
+    },
+    {
+      "matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "groupName": "react"
     },
     {
       "matchUpdateTypes": ["major"],
@@ -262,7 +284,9 @@ function renovateErrors(contents) {
   }
   for (const rules of valuesForKey(parsed, 'packageRules')) {
     for (const entry of rules) {
-      if (entry.automerge !== true && entry.dependencyDashboardApproval !== true) {
+      // A rule that only sets groupName admits nothing by itself.
+      const onlyGroups = entry.groupName && !('automerge' in entry) && !('dependencyDashboardApproval' in entry);
+      if (!onlyGroups && entry.automerge !== true && entry.dependencyDashboardApproval !== true) {
         errors.push('every non-automerge admission rule must be dashboard-gated');
       }
     }
@@ -531,6 +555,8 @@ test('renovate activation weakening fails closed', () => {
       '    {\n      "matchPackageNames": ["figma-kit"],\n      "automerge": false,\n      "dependencyDashboardApproval": true\n    },\n',
       ''
     ),
+    'override gate removal': CANONICAL_RENOVATE.replace('["overrides", "engines", "packageManager"]', '["engines"]'),
+    'native lockfile gate loss': CANONICAL_RENOVATE.replace('"@tailwindcss/postcss", "jest", ', ''),
     'pre-1.0 gate loss': CANONICAL_RENOVATE.replace(
       '      "matchCurrentVersion": "<1.0.0",\n      "automerge": false,\n      "dependencyDashboardApproval": true',
       '      "matchCurrentVersion": "<1.0.0",\n      "automerge": false'
