@@ -6,16 +6,36 @@ set -e  # Exit on any error
 echo "iMessage AI Chat Builder - Development Setup"
 echo "============================================="
 
+CDPATH= cd "$(dirname "$0")/.."
+
 # Check if Node.js is installed
 if ! command -v node &> /dev/null; then
-    echo "❌ Node.js is not installed. Please install Node.js 18+ from https://nodejs.org/"
+    echo "❌ Node.js is not installed. Install version $(cat .nvmrc) from https://nodejs.org/"
     exit 1
 fi
 
-# Check Node.js version
-NODE_VERSION=$(node -v | cut -d'v' -f2 | cut -d'.' -f1)
-if [ "$NODE_VERSION" -lt 18 ]; then
-    echo "❌ Node.js version 18+ is required. Current version: $(node -v)"
+# Check the Node.js version against engines.node in package.json. This runs
+# before npm install, so it can't use the semver package.
+REQUIRED_NODE=$(node -p 'require("./package.json").engines.node')
+if ! node -e '
+  function compare(a, b) {
+    a = a.split(".");
+    b = b.split(".");
+    for (var i = 0; i < 3; i++) {
+      var difference = (Number(a[i]) || 0) - (Number(b[i]) || 0);
+      if (difference) return difference;
+    }
+    return 0;
+  }
+  var matches = process.argv[1].split(" ").every(function (part) {
+    var bound = /^(>=|<)([0-9]+([.][0-9]+){0,2})$/.exec(part);
+    if (!bound) throw new Error("Unsupported Node.js range in package.json: " + part);
+    var difference = compare(process.versions.node, bound[2]);
+    return bound[1] === ">=" ? difference >= 0 : difference < 0;
+  });
+  process.exit(matches ? 0 : 1);
+' "$REQUIRED_NODE"; then
+    echo "❌ Node.js $REQUIRED_NODE is required. Current version: $(node -v)"
     exit 1
 fi
 
