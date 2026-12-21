@@ -11,9 +11,31 @@
   "packageRules": [
     {
       "matchManagers": ["npm"],
+      "matchDepTypes": ["dependencies", "devDependencies"],
       "matchUpdateTypes": ["patch", "minor"],
       "matchCurrentVersion": ">=1.0.0",
+      "dependencyDashboardApproval": false,
       "automerge": true
+    },
+    {
+      "matchDepTypes": ["overrides", "engines", "packageManager"],
+      "automerge": false,
+      "dependencyDashboardApproval": true
+    },
+    {
+      "matchPackageNames": ["@tailwindcss/postcss", "jest", "jest-environment-jsdom", "knip", "tailwindcss"],
+      "automerge": false,
+      "dependencyDashboardApproval": true
+    },
+    {
+      "matchPackageNames": ["@anthropic-ai/sdk"],
+      "automerge": false,
+      "dependencyDashboardApproval": true
+    },
+    {
+      "matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "groupName": "react"
     },
     {
       "matchUpdateTypes": ["major"],
