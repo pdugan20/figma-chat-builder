@@ -6,7 +6,7 @@
   "license": "MIT",
   "author": "Patrick Dugan",
   "engines": {
-    "node": ">=24.19.0 <25"
+    "node": ">=26.15.1 <27"
   },
   "scripts": {
     "watch": "webpack --mode=development --watch",
