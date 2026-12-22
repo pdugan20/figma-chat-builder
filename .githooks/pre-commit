@@ -15,13 +15,13 @@ npm run lint:staged || {
 }
 
 echo "[PRE-COMMIT] Running full TypeScript type check..."
-npx tsc --noEmit --skipLibCheck || {
+npm run typecheck || {
     echo "[ERROR] TypeScript check failed. Fix type errors before committing."
     exit 1
 }
 
 echo "[PRE-COMMIT] Running tests..."
-npm test -- --passWithNoTests --onlyChanged || {
+npm test -- --passWithNoTests --changed || {
     echo "[ERROR] Tests failed. Fix failing tests before committing."
     exit 1
 }

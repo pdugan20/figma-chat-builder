@@ -53,11 +53,6 @@ echo "✅ npm $(npm -v) detected"
 echo "📦 Installing dependencies..."
 npm install
 
-# Check if TypeScript is available globally or locally
-if ! command -v tsc &> /dev/null && ! npx tsc --version &> /dev/null; then
-    echo "⚠️  TypeScript not found globally, using local version via npx"
-fi
-
 # Run initial checks
 echo "🔍 Running code quality checks..."
 
@@ -71,7 +66,7 @@ npm run lint:fix || { echo "❌ ESLint failed"; exit 1; }
 
 # Type check
 echo "  • Running TypeScript type check..."
-npx tsc --noEmit --skipLibCheck || { echo "❌ TypeScript check failed"; exit 1; }
+npm run typecheck || { echo "❌ TypeScript check failed"; exit 1; }
 
 # Run tests
 echo "  • Running tests..."

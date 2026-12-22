@@ -2,7 +2,7 @@
   "compilerOptions": {
     "target": "es2017",
     "lib": ["dom", "dom.iterable", "esnext"],
-    "types": ["@figma/plugin-typings", "jest"],
+    "types": ["@figma/plugin-typings", "vitest/globals"],
     "jsx": "react-jsx",
     "module": "esnext",
     "esModuleInterop": true,

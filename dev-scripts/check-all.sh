@@ -21,7 +21,7 @@ npm run lint:fix
 
 # Type check
 echo "[STEP 4/5] Running TypeScript type check..."
-npx tsc --noEmit --skipLibCheck
+npm run typecheck
 
 # Run tests
 echo "[STEP 5/5] Running tests..."

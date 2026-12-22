@@ -35,7 +35,7 @@ const CANONICAL_RENOVATE = `{
       "dependencyDashboardApproval": true
     },
     {
-      "matchPackageNames": ["@tailwindcss/postcss", "jest", "jest-environment-jsdom", "knip", "tailwindcss"],
+      "matchPackageNames": ["@tailwindcss/postcss", "@vitest/coverage-istanbul", "knip", "tailwindcss", "vite", "vitest"],
       "automerge": false,
       "dependencyDashboardApproval": true
     },
@@ -169,10 +169,6 @@ const ALTERNATE_RENOVATE_CONFIG_PATHS = [
   'renovate.json5',
   'renovate.jsonc',
 ];
-
-// The only npm-adjacent run bodies workflows may execute. `npx` is allowed
-// solely for the locally-resolved tsc.
-const APPROVED_NPX_RUN_BODIES = ['npx tsc --noEmit --skipLibCheck'];
 
 const PINNED_USES = /^[\w.-]+\/[\w.-]+(?:\/[\w./-]+)?@[0-9a-f]{40} # v\d+[\w.-]*$/;
 
@@ -360,7 +356,7 @@ const EXPECTED_RUN_BODIES = {
     'npm run style:check',
     'npm run lint:md',
     'npm run lint',
-    'npx tsc --noEmit --skipLibCheck',
+    'npm run typecheck',
     'npm run build',
     'npm run test:ci',
   ],
@@ -395,7 +391,7 @@ function runBodyErrors(sources) {
         errors.push(`${where}: CI must run checkers, not writers: ${content}`);
       }
       const npx = line.match(/(?:^|[^\w])npx\s+(.*)$/);
-      if (npx && !APPROVED_NPX_RUN_BODIES.includes(`npx ${npx[1].trim()}`)) {
+      if (npx) {
         errors.push(`${where}: unapproved npx execution: ${content}`);
       }
     });
@@ -556,7 +552,7 @@ test('renovate activation weakening fails closed', () => {
       ''
     ),
     'override gate removal': CANONICAL_RENOVATE.replace('["overrides", "engines", "packageManager"]', '["engines"]'),
-    'native lockfile gate loss': CANONICAL_RENOVATE.replace('"@tailwindcss/postcss", "jest", ', ''),
+    'native lockfile gate loss': CANONICAL_RENOVATE.replace('"@tailwindcss/postcss", ', ''),
     'pre-1.0 gate loss': CANONICAL_RENOVATE.replace(
       '      "matchCurrentVersion": "<1.0.0",\n      "automerge": false,\n      "dependencyDashboardApproval": true',
       '      "matchCurrentVersion": "<1.0.0",\n      "automerge": false'
@@ -622,6 +618,14 @@ test('every workflow matches its approved ordered run-body list', () => {
   for (const [name, source] of workflowSources()) {
     assert.deepEqual(runAllowlistErrors(name, source), [], name);
   }
+});
+
+// The allowlist above only sees `npm run typecheck`, so the script itself is pinned too.
+test('the type check script runs only the TypeScript 7 compiler', () => {
+  const { scripts } = JSON.parse(read('package.json'));
+  assert.equal(scripts.typecheck, 'node node_modules/typescript7/bin/tsc --noEmit --skipLibCheck');
+  assert.equal(scripts.pretypecheck, undefined);
+  assert.equal(scripts.posttypecheck, undefined);
 });
 
 test('every workflow keeps its exact approved permissions block', () => {

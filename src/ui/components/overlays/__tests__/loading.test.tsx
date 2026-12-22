@@ -3,13 +3,13 @@ import LoadingOverlay from '../loading';
 
 describe('LoadingOverlay', () => {
   beforeEach(() => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
   });
 
   afterEach(() => {
-    jest.clearAllTimers();
-    jest.useRealTimers();
-    jest.clearAllMocks();
+    vi.clearAllTimers();
+    vi.useRealTimers();
+    vi.clearAllMocks();
   });
 
   it('should show first loading stage on render', () => {
@@ -24,13 +24,13 @@ describe('LoadingOverlay', () => {
     expect(screen.getByText(/Initializing chat generation/)).toBeInTheDocument();
 
     act(() => {
-      jest.advanceTimersByTime(3500);
+      vi.advanceTimersByTime(3500);
     });
 
     expect(screen.getByText(/Analyzing conversation inputs/)).toBeInTheDocument();
 
     act(() => {
-      jest.advanceTimersByTime(3500);
+      vi.advanceTimersByTime(3500);
     });
 
     expect(screen.getByText(/Authoring messages and reactions/)).toBeInTheDocument();
@@ -61,7 +61,7 @@ describe('LoadingOverlay', () => {
     render(<LoadingOverlay />);
 
     act(() => {
-      jest.advanceTimersByTime(30000);
+      vi.advanceTimersByTime(30000);
     });
 
     expect(screen.getByText(/We're still working. Please wait/)).toBeInTheDocument();

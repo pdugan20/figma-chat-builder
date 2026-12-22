@@ -1,6 +1,6 @@
 import { TextDecoder, TextEncoder } from 'node:util';
 
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 
 // jsdom omits TextEncoder/TextDecoder, which @anthropic-ai/sdk constructs at
 // import time (lib/middleware.ts), so importing it blows up without these.
@@ -16,8 +16,8 @@ declare global {
 
 // Mock Figma API (figma is already declared in @figma/plugin-typings)
 (globalThis as any).figma = {
-  createFrame: jest.fn(),
-  createComponent: jest.fn(),
+  createFrame: vi.fn(),
+  createComponent: vi.fn(),
   currentPage: {
     children: [],
   },
@@ -25,12 +25,12 @@ declare global {
 
 // Mock parent.postMessage
 (globalThis as any).parent = {
-  postMessage: jest.fn(),
+  postMessage: vi.fn(),
 };
 
 // Track message event handlers
 const originalAddEventListener = window.addEventListener;
-window.addEventListener = jest.fn((event, handler) => {
+window.addEventListener = vi.fn((event, handler) => {
   if (event === 'message') {
     (window as any).__messageHandlers = (window as any).__messageHandlers || [];
     (window as any).__messageHandlers.push(handler);

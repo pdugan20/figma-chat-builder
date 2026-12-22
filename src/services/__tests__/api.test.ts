@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import API_CONSTANTS from '../../constants/api';
 import { APIService, StreamCallbacks } from '../api';
 import createChatQuery from '../../api/anthropic';
@@ -6,7 +7,7 @@ import { CHAT_DATA_2, CHAT_DATA_3, CHAT_DATA_4 } from '../../constants/test-data
 import createMockChatItem from '../../test/test-helpers';
 
 // Mock the anthropic API
-jest.mock('../../api/anthropic');
+vi.mock('../../api/anthropic');
 
 describe('APIService', () => {
   let apiService: APIService;
@@ -15,17 +16,17 @@ describe('APIService', () => {
   beforeEach(() => {
     apiService = new APIService();
     mockCallbacks = {
-      onProgress: jest.fn(),
-      onComplete: jest.fn(),
-      onError: jest.fn(),
+      onProgress: vi.fn(),
+      onComplete: vi.fn(),
+      onError: vi.fn(),
     };
-    jest.useFakeTimers();
+    vi.useFakeTimers();
   });
 
   afterEach(() => {
-    jest.clearAllTimers();
-    jest.useRealTimers();
-    jest.clearAllMocks();
+    vi.clearAllTimers();
+    vi.useRealTimers();
+    vi.clearAllMocks();
   });
 
   describe('generateChat', () => {
@@ -33,7 +34,7 @@ describe('APIService', () => {
       const mockResponse = {
         content: [{ text: JSON.stringify([createMockChatItem()]) }],
       };
-      (createChatQuery as jest.Mock).mockResolvedValue(mockResponse);
+      (createChatQuery as Mock).mockResolvedValue(mockResponse);
 
       const promise = apiService.generateChat(
         'Test prompt',
@@ -45,7 +46,7 @@ describe('APIService', () => {
       );
 
       // Fast-forward timers to flush buffer
-      jest.runAllTimers();
+      vi.runAllTimers();
       await promise;
 
       expect(createChatQuery).toHaveBeenCalledWith({
@@ -66,7 +67,7 @@ describe('APIService', () => {
       };
 
       let onStreamCallback: ((chunk: string) => void) | undefined;
-      (createChatQuery as jest.Mock).mockImplementation(({ onStream }) => {
+      (createChatQuery as Mock).mockImplementation(({ onStream }) => {
         onStreamCallback = onStream;
         return Promise.resolve(mockResponse);
       });
@@ -90,7 +91,7 @@ describe('APIService', () => {
       }
 
       // Fast-forward buffer timeout
-      jest.runAllTimers();
+      vi.runAllTimers();
       await promise;
 
       expect(mockCallbacks.onProgress).toHaveBeenCalled();
@@ -99,7 +100,7 @@ describe('APIService', () => {
 
     it('should handle API errors', async () => {
       const error = new Error('API request failed');
-      (createChatQuery as jest.Mock).mockRejectedValue(error);
+      (createChatQuery as Mock).mockRejectedValue(error);
 
       await apiService.generateChat(
         'Test prompt',
@@ -114,7 +115,7 @@ describe('APIService', () => {
     });
 
     it('should handle missing response content', async () => {
-      (createChatQuery as jest.Mock).mockResolvedValue({});
+      (createChatQuery as Mock).mockResolvedValue({});
 
       const promise = apiService.generateChat(
         'Test prompt',
@@ -124,7 +125,7 @@ describe('APIService', () => {
         '15',
         mockCallbacks
       );
-      jest.runAllTimers();
+      vi.runAllTimers();
       await promise;
 
       expect(mockCallbacks.onError).toHaveBeenCalledWith('Failed to parse API response');
@@ -137,7 +138,7 @@ describe('APIService', () => {
       };
 
       let onStreamCallback: ((chunk: string) => void) | undefined;
-      (createChatQuery as jest.Mock).mockImplementation(({ onStream }) => {
+      (createChatQuery as Mock).mockImplementation(({ onStream }) => {
         onStreamCallback = onStream;
         return Promise.resolve(mockResponse);
       });
@@ -164,7 +165,7 @@ describe('APIService', () => {
       expect(mockCallbacks.onProgress).not.toHaveBeenCalled();
 
       // Advance timer by buffer interval
-      jest.advanceTimersByTime(100);
+      vi.advanceTimersByTime(100);
 
       // Should still not emit (invalid JSON)
       expect(mockCallbacks.onProgress).not.toHaveBeenCalled();
@@ -180,12 +181,12 @@ describe('APIService', () => {
       }
 
       // Advance timer again
-      jest.advanceTimersByTime(100);
+      vi.advanceTimersByTime(100);
 
       // Now should have emitted
       expect(mockCallbacks.onProgress).toHaveBeenCalled();
 
-      jest.runAllTimers();
+      vi.runAllTimers();
       await promise;
     });
 
@@ -193,7 +194,7 @@ describe('APIService', () => {
       const mockResponse = {
         content: [{ text: '[]' }],
       };
-      (createChatQuery as jest.Mock).mockResolvedValue(mockResponse);
+      (createChatQuery as Mock).mockResolvedValue(mockResponse);
 
       const promise = apiService.generateChat(
         'Test prompt',
@@ -203,7 +204,7 @@ describe('APIService', () => {
         '15',
         mockCallbacks
       );
-      jest.runAllTimers();
+      vi.runAllTimers();
       await promise;
 
       expect(mockCallbacks.onError).toHaveBeenCalledWith('Failed to parse API response');
@@ -217,7 +218,7 @@ describe('APIService', () => {
       };
 
       let onStreamCallback: ((chunk: string) => void) | undefined;
-      (createChatQuery as jest.Mock).mockImplementation(({ onStream }) => {
+      (createChatQuery as Mock).mockImplementation(({ onStream }) => {
         onStreamCallback = onStream;
         return Promise.resolve(mockResponse);
       });
@@ -245,7 +246,7 @@ describe('APIService', () => {
         mockCallbacks
       );
 
-      jest.runAllTimers();
+      vi.runAllTimers();
       await promise1;
       await promise2;
 
@@ -259,7 +260,7 @@ describe('APIService', () => {
       };
 
       let onStreamCallback: ((chunk: string) => void) | undefined;
-      (createChatQuery as jest.Mock).mockImplementation(({ onStream }) => {
+      (createChatQuery as Mock).mockImplementation(({ onStream }) => {
         onStreamCallback = onStream;
         return Promise.resolve(mockResponse);
       });
@@ -278,20 +279,20 @@ describe('APIService', () => {
         onStreamCallback(JSON.stringify(chatData));
       }
 
-      jest.advanceTimersByTime(100);
-      const firstCallCount = (mockCallbacks.onProgress as jest.Mock).mock.calls.length;
+      vi.advanceTimersByTime(100);
+      const firstCallCount = (mockCallbacks.onProgress as Mock).mock.calls.length;
 
       // Send same data again (shouldn't emit)
       if (onStreamCallback) {
         onStreamCallback('');
       }
 
-      jest.advanceTimersByTime(100);
-      const secondCallCount = (mockCallbacks.onProgress as jest.Mock).mock.calls.length;
+      vi.advanceTimersByTime(100);
+      const secondCallCount = (mockCallbacks.onProgress as Mock).mock.calls.length;
 
       expect(secondCallCount).toBe(firstCallCount);
 
-      jest.runAllTimers();
+      vi.runAllTimers();
       await promise;
     });
   });
@@ -299,7 +300,7 @@ describe('APIService', () => {
   describe('generateChatWithTestData', () => {
     it('should return test data for 2 participants', async () => {
       const promise = apiService.generateChatWithTestData('2', mockCallbacks);
-      await jest.runAllTimersAsync();
+      await vi.runAllTimersAsync();
       await promise;
 
       expect(mockCallbacks.onProgress).toHaveBeenCalledWith(CHAT_DATA_2);
@@ -308,7 +309,7 @@ describe('APIService', () => {
 
     it('should return test data for 3 participants', async () => {
       const promise = apiService.generateChatWithTestData('3', mockCallbacks);
-      await jest.runAllTimersAsync();
+      await vi.runAllTimersAsync();
       await promise;
 
       expect(mockCallbacks.onProgress).toHaveBeenCalledWith(CHAT_DATA_3);
@@ -317,7 +318,7 @@ describe('APIService', () => {
 
     it('should return test data for 4 participants', async () => {
       const promise = apiService.generateChatWithTestData('4', mockCallbacks);
-      await jest.runAllTimersAsync();
+      await vi.runAllTimersAsync();
       await promise;
 
       expect(mockCallbacks.onProgress).toHaveBeenCalledWith(CHAT_DATA_4);
@@ -326,7 +327,7 @@ describe('APIService', () => {
 
     it('should default to 2 participants for invalid input', async () => {
       const promise = apiService.generateChatWithTestData('5', mockCallbacks);
-      await jest.runAllTimersAsync();
+      await vi.runAllTimersAsync();
       await promise;
 
       expect(mockCallbacks.onProgress).toHaveBeenCalledWith(CHAT_DATA_2);
@@ -340,11 +341,11 @@ describe('APIService', () => {
       expect(mockCallbacks.onProgress).not.toHaveBeenCalled();
 
       // Advance by first delay (500ms)
-      await jest.advanceTimersByTimeAsync(500);
+      await vi.advanceTimersByTimeAsync(500);
       expect(mockCallbacks.onProgress).toHaveBeenCalled();
 
       // Advance by second delay (500ms)
-      await jest.advanceTimersByTimeAsync(500);
+      await vi.advanceTimersByTimeAsync(500);
       await promise;
 
       expect(mockCallbacks.onComplete).toHaveBeenCalled();
@@ -354,13 +355,13 @@ describe('APIService', () => {
       // Force an error by providing invalid callbacks
       const errorCallbacks = {
         ...mockCallbacks,
-        onProgress: jest.fn(() => {
+        onProgress: vi.fn(() => {
           throw new Error('Test error');
         }),
       };
 
       const promise = apiService.generateChatWithTestData('2', errorCallbacks);
-      await jest.runAllTimersAsync();
+      await vi.runAllTimersAsync();
       await promise;
 
       expect(errorCallbacks.onError).toHaveBeenCalledWith('Test error');

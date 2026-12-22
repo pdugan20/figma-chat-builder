@@ -1,8 +1,8 @@
 import updateAnthropicModel from '../update-model';
 
 describe('updateAnthropicModel', () => {
-  const setAsync = jest.fn();
-  const notify = jest.fn();
+  const setAsync = vi.fn();
+  const notify = vi.fn();
 
   beforeEach(() => {
     setAsync.mockReset();
