@@ -23,7 +23,7 @@
       "dependencyDashboardApproval": true
     },
     {
-      "matchPackageNames": ["@tailwindcss/postcss", "jest", "jest-environment-jsdom", "knip", "tailwindcss"],
+      "matchPackageNames": ["@tailwindcss/postcss", "@vitest/coverage-istanbul", "knip", "tailwindcss", "vite", "vitest"],
       "automerge": false,
       "dependencyDashboardApproval": true
     },

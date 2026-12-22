@@ -25,7 +25,7 @@ export default tseslint.config(
     languageOptions: {
       globals: {
         ...globals.browser,
-        ...globals.jest,
+        ...globals.vitest,
       },
       parser: tseslint.parser,
       parserOptions: {

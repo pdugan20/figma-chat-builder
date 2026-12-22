@@ -39,7 +39,7 @@ jobs:
         run: npm run lint
 
       - name: Run TypeScript type check
-        run: npx tsc --noEmit --skipLibCheck
+        run: npm run typecheck
 
       - name: Build plugin
         run: npm run build

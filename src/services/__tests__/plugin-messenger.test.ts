@@ -1,3 +1,4 @@
+import type { MockInstance } from 'vitest';
 import { PluginMessengerService } from '../plugin-messenger';
 import { MESSAGE_TYPE } from '../../constants/messages';
 import { ChatItem } from '../../types/chat';
@@ -5,10 +6,10 @@ import createMockChatItem from '../../test/test-helpers';
 
 describe('PluginMessengerService', () => {
   let messengerService: PluginMessengerService;
-  let postMessageSpy: jest.SpyInstance;
+  let postMessageSpy: MockInstance;
 
   beforeEach(() => {
-    postMessageSpy = jest.spyOn(parent, 'postMessage');
+    postMessageSpy = vi.spyOn(parent, 'postMessage');
     messengerService = new PluginMessengerService();
   });
 
@@ -100,7 +101,7 @@ describe('PluginMessengerService', () => {
 
   describe('onBuildComplete', () => {
     it('should register callback and execute on BUILD_COMPLETE message', () => {
-      const callback = jest.fn();
+      const callback = vi.fn();
       messengerService.onBuildComplete(callback);
 
       // Simulate BUILD_COMPLETE message
@@ -117,7 +118,7 @@ describe('PluginMessengerService', () => {
     });
 
     it('should return unsubscribe function that removes callback', () => {
-      const callback = jest.fn();
+      const callback = vi.fn();
       const unsubscribe = messengerService.onBuildComplete(callback);
 
       // Unsubscribe
@@ -137,8 +138,8 @@ describe('PluginMessengerService', () => {
     });
 
     it('should execute multiple callbacks when registered', () => {
-      const callback1 = jest.fn();
-      const callback2 = jest.fn();
+      const callback1 = vi.fn();
+      const callback2 = vi.fn();
       messengerService.onBuildComplete(callback1);
       messengerService.onBuildComplete(callback2);
 
@@ -159,7 +160,7 @@ describe('PluginMessengerService', () => {
 
   describe('onError', () => {
     it('should register callback and execute on POST_API_ERROR message', () => {
-      const callback = jest.fn();
+      const callback = vi.fn();
       messengerService.onError(callback);
 
       // Simulate POST_API_ERROR message
@@ -178,7 +179,7 @@ describe('PluginMessengerService', () => {
     });
 
     it('should return unsubscribe function that removes callback', () => {
-      const callback = jest.fn();
+      const callback = vi.fn();
       const unsubscribe = messengerService.onError(callback);
 
       // Unsubscribe
@@ -202,8 +203,8 @@ describe('PluginMessengerService', () => {
 
   describe('dispose', () => {
     it('should clear all callbacks', () => {
-      const buildCallback = jest.fn();
-      const errorCallback = jest.fn();
+      const buildCallback = vi.fn();
+      const errorCallback = vi.fn();
 
       messengerService.onBuildComplete(buildCallback);
       messengerService.onError(errorCallback);

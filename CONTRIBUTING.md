@@ -55,7 +55,7 @@ Then load the plugin in Figma:
 ```bash
 npm run style:write          # Format code
 npm run lint:fix             # Fix linting issues
-npx tsc --noEmit --skipLibCheck  # Type check
+npm run typecheck            # Type check
 npm test                     # Run tests
 ```
 
@@ -118,7 +118,7 @@ All new features and bug fixes should include tests:
 
 - `createMockChatItem(overrides)` - Create valid ChatItem objects
 - Custom render with providers in `src/test-utils.tsx`
-- Jest fake timers for testing timeouts and debouncing
+- Vitest fake timers for testing timeouts and debouncing
 
 ### Running Tests
 
@@ -138,7 +138,7 @@ Git hooks automatically run on every commit:
 - ESLint with auto-fix
 - markdownlint with auto-fix
 - TypeScript type checking
-- Jest tests (only changed files)
+- Vitest tests (only changed files)
 
 ### TypeScript
 
@@ -167,7 +167,7 @@ Git hooks automatically run on every commit:
    ```bash
    npm run style:write
    npm run lint:fix
-   npx tsc --noEmit --skipLibCheck
+   npm run typecheck
    npm run test:coverage
    ```
 
@@ -189,7 +189,7 @@ All PRs must pass:
 
 - ESLint + Prettier checks
 - TypeScript type checking
-- Jest test suite with coverage thresholds
+- Vitest test suite with coverage thresholds
 - Markdown linting
 
 ## Project Structure

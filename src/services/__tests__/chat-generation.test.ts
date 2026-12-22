@@ -1,3 +1,4 @@
+import type { Mocked } from 'vitest';
 import API_CONSTANTS from '../../constants/api';
 import { ChatGenerationService, GenerationCallbacks } from '../chat-generation';
 import { APIService } from '../api';
@@ -8,24 +9,24 @@ import { ChatItem } from '../../types/chat';
 import createMockChatItem from '../../test/test-helpers';
 
 // Mock dependencies
-jest.mock('../api');
-jest.mock('../validation');
-jest.mock('../plugin-messenger');
-jest.mock('../loading-state');
+vi.mock('../api');
+vi.mock('../validation');
+vi.mock('../plugin-messenger');
+vi.mock('../loading-state');
 
 describe('ChatGenerationService', () => {
   let chatGenerationService: ChatGenerationService;
-  let mockApiService: jest.Mocked<APIService>;
-  let mockValidationService: jest.Mocked<ValidationService>;
-  let mockMessengerService: jest.Mocked<PluginMessengerService>;
-  let mockLoadingManager: jest.Mocked<LoadingStateManager>;
+  let mockApiService: Mocked<APIService>;
+  let mockValidationService: Mocked<ValidationService>;
+  let mockMessengerService: Mocked<PluginMessengerService>;
+  let mockLoadingManager: Mocked<LoadingStateManager>;
   let mockCallbacks: GenerationCallbacks;
 
   beforeEach(() => {
-    mockApiService = new APIService() as jest.Mocked<APIService>;
-    mockValidationService = new ValidationService() as jest.Mocked<ValidationService>;
-    mockMessengerService = new PluginMessengerService() as jest.Mocked<PluginMessengerService>;
-    mockLoadingManager = new LoadingStateManager() as jest.Mocked<LoadingStateManager>;
+    mockApiService = new APIService() as Mocked<APIService>;
+    mockValidationService = new ValidationService() as Mocked<ValidationService>;
+    mockMessengerService = new PluginMessengerService() as Mocked<PluginMessengerService>;
+    mockLoadingManager = new LoadingStateManager() as Mocked<LoadingStateManager>;
 
     chatGenerationService = new ChatGenerationService(
       mockApiService,
@@ -35,21 +36,21 @@ describe('ChatGenerationService', () => {
     );
 
     mockCallbacks = {
-      onLoadingStateChange: jest.fn(),
-      onStreamingStateChange: jest.fn(),
-      onMessagesUpdate: jest.fn(),
-      onError: jest.fn(),
+      onLoadingStateChange: vi.fn(),
+      onStreamingStateChange: vi.fn(),
+      onMessagesUpdate: vi.fn(),
+      onError: vi.fn(),
     };
 
     // Default mock implementations
-    mockValidationService.validateApiKey = jest.fn().mockReturnValue({ valid: true });
-    mockApiService.generateChat = jest.fn().mockResolvedValue(undefined);
-    mockApiService.generateChatWithTestData = jest.fn().mockResolvedValue(undefined);
-    mockLoadingManager.reset = jest.fn();
-    mockLoadingManager.onStreamStart = jest.fn();
-    mockLoadingManager.onStreamComplete = jest.fn();
-    mockLoadingManager.onBuildStart = jest.fn();
-    mockMessengerService.sendBuildRequest = jest.fn();
+    mockValidationService.validateApiKey = vi.fn().mockReturnValue({ valid: true });
+    mockApiService.generateChat = vi.fn().mockResolvedValue(undefined);
+    mockApiService.generateChatWithTestData = vi.fn().mockResolvedValue(undefined);
+    mockLoadingManager.reset = vi.fn();
+    mockLoadingManager.onStreamStart = vi.fn();
+    mockLoadingManager.onStreamComplete = vi.fn();
+    mockLoadingManager.onBuildStart = vi.fn();
+    mockMessengerService.sendBuildRequest = vi.fn();
   });
 
   describe('generateChat with real API', () => {
@@ -75,7 +76,7 @@ describe('ChatGenerationService', () => {
     });
 
     it('should handle invalid API key', async () => {
-      mockValidationService.validateApiKey = jest.fn().mockReturnValue({
+      mockValidationService.validateApiKey = vi.fn().mockReturnValue({
         valid: false,
         error: 'API key is required',
       });
@@ -143,7 +144,7 @@ describe('ChatGenerationService', () => {
     });
 
     it('should handle API errors', async () => {
-      mockApiService.generateChat = jest.fn().mockRejectedValue(new Error('API failed'));
+      mockApiService.generateChat = vi.fn().mockRejectedValue(new Error('API failed'));
 
       await chatGenerationService.generateChat(
         prompt,
@@ -211,7 +212,7 @@ describe('ChatGenerationService', () => {
     const chatData: ChatItem[] = [createMockChatItem({ name: 'Alice', message: 'Hello' })];
 
     it('should forward onProgress to callbacks', async () => {
-      mockApiService.generateChat = jest.fn().mockImplementation(async (_, __, ___, ____, _____, streamCallbacks) => {
+      mockApiService.generateChat = vi.fn().mockImplementation(async (_, __, ___, ____, _____, streamCallbacks) => {
         streamCallbacks.onProgress(chatData);
       });
 
@@ -232,7 +233,7 @@ describe('ChatGenerationService', () => {
     });
 
     it('should handle onComplete and send to build', async () => {
-      mockApiService.generateChat = jest.fn().mockImplementation(async (_, __, ___, ____, _____, streamCallbacks) => {
+      mockApiService.generateChat = vi.fn().mockImplementation(async (_, __, ___, ____, _____, streamCallbacks) => {
         streamCallbacks.onComplete(chatData);
       });
 
@@ -255,7 +256,7 @@ describe('ChatGenerationService', () => {
     });
 
     it('should handle stream errors', async () => {
-      mockApiService.generateChat = jest.fn().mockImplementation(async (_, __, ___, ____, _____, streamCallbacks) => {
+      mockApiService.generateChat = vi.fn().mockImplementation(async (_, __, ___, ____, _____, streamCallbacks) => {
         streamCallbacks.onError('Stream error');
       });
 

@@ -1,7 +1,6 @@
 const HtmlInlineScriptPlugin = require('html-inline-script-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CaseSensitivePathsPlugin = require('case-sensitive-paths-webpack-plugin');
-const ForkTsCheckerWebpackPlugin = require('fork-ts-checker-webpack-plugin');
 const { CleanWebpackPlugin } = require('clean-webpack-plugin');
 const { DefinePlugin } = require('webpack');
 
@@ -16,7 +15,8 @@ module.exports = (env, argv) => ({
     rules: [
       {
         test: /\.tsx?$/,
-        use: 'ts-loader',
+        // The typescript7 alias is TypeScript 7. The typescript package stays on 6 for ESLint.
+        use: { loader: 'ts-loader', options: { compiler: 'typescript7' } },
         exclude: /node_modules/,
       },
       {
@@ -43,7 +43,6 @@ module.exports = (env, argv) => ({
   plugins: [
     new CleanWebpackPlugin(),
     new CaseSensitivePathsPlugin(),
-    new ForkTsCheckerWebpackPlugin(),
     new DefinePlugin({
       'process.env.NODE_ENV': JSON.stringify(argv.mode || 'development'),
       'process.env.USE_TEST_DATA': JSON.stringify(env?.testdata ? 'true' : 'false'),

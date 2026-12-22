@@ -1,3 +1,4 @@
+import type { Mock, MockedFunction } from 'vitest';
 import type Anthropic from '@anthropic-ai/sdk';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { AnthropicProvider, useAnthropic } from '../anthropic';
@@ -5,9 +6,9 @@ import { listActiveModels } from '../../../api/anthropic';
 import { MESSAGE_TYPE } from '../../../constants/messages';
 import API_CONSTANTS from '../../../constants/api';
 
-jest.mock('../../../api/anthropic');
+vi.mock('../../../api/anthropic');
 
-const mockListActiveModels = listActiveModels as jest.MockedFunction<typeof listActiveModels>;
+const mockListActiveModels = listActiveModels as MockedFunction<typeof listActiveModels>;
 
 function createModelInfo(id: string, displayName: string, line: Anthropic.ModelLine): Anthropic.ModelInfo {
   return { id, display_name: displayName, line, lifecycle: 'active' } as Anthropic.ModelInfo;
@@ -35,7 +36,7 @@ function sendKeyMessage(pluginMessage: Record<string, unknown>) {
 describe('AnthropicProvider model selection', () => {
   beforeEach(() => {
     mockListActiveModels.mockReset();
-    (parent.postMessage as jest.Mock).mockClear();
+    (parent.postMessage as Mock).mockClear();
   });
 
   it('uses the fallback model before a key is loaded', () => {

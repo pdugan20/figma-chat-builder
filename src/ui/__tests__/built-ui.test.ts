@@ -34,7 +34,7 @@ describe('built plugin UI', () => {
 
     const pageErrors: string[] = [];
     window.addEventListener('error', (event) => pageErrors.push(event.message));
-    const consoleError = jest.spyOn(console, 'error').mockImplementation((...args: unknown[]) => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation((...args: unknown[]) => {
       const message = String(args[0]);
       if (!message.includes(JSDOM_STYLESHEET_WARNING)) {
         pageErrors.push(message);

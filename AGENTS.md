@@ -25,15 +25,17 @@ This is a Figma plugin called "iMessage AI Chat Builder" that generates realisti
 
 - `npm run lint:fix` - Fix ESLint issues automatically
 - `npm run style:write` - Format code with Prettier
-- `npx tsc --noEmit --skipLibCheck` - Check for TypeScript type errors
+- `npm run typecheck` - Check for TypeScript type errors
 
 **Important**: When checking for errors, always run ALL three checks:
 
 1. `npm run style:write` - Format code with Prettier
 2. `npm run lint:fix` - Fix ESLint issues
-3. `npx tsc --noEmit --skipLibCheck` - Check TypeScript types
+3. `npm run typecheck` - Check TypeScript types
 
 ESLint only checks code style/quality rules, NOT TypeScript type errors. You must run the TypeScript compiler separately to catch type-related issues.
+
+The `typescript7` package is TypeScript 7. It builds and type checks the plugin. `typescript` stays on 6 for typescript-eslint, so call the compiler through `npm run typecheck`.
 
 ### Testing
 
@@ -57,7 +59,7 @@ Conventional Commits format enforced by commitlint (commit-msg hook validates au
 
 ### Testing Standards
 
-All new code should include tests. Per-file coverage thresholds are enforced in `jest.config.js`.
+All new code should include tests. Per-file coverage thresholds are enforced in `vitest.config.mts`.
 
 - **Service tests**: `src/services/__tests__/*.test.ts` — test in isolation with mocked dependencies
 - **Hook/component tests**: `src/ui/hooks/__tests__/*.test.tsx`, `src/ui/components/**/__tests__/*.test.tsx` — use custom render from `src/test/test-helpers`
