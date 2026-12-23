@@ -21,21 +21,21 @@ This is a Figma plugin called "iMessage AI Chat Builder" that generates realisti
 
 ### Code Quality
 
-- `npm run verify` - Run CI checks locally: automation policy, formatting, Markdown lint, ESLint, TypeScript, production build, and tests with coverage
+- `npm run verify` - Run CI checks locally: automation policy, formatting, Markdown lint, Oxlint, TypeScript, production build, and tests with coverage
 
-- `npm run lint:fix` - Fix ESLint issues automatically
-- `npm run style:write` - Format code with Prettier
+- `npm run lint:fix` - Fix Oxlint issues automatically
+- `npm run style:write` - Format code with Oxfmt
 - `npm run typecheck` - Check for TypeScript type errors
 
 **Important**: When checking for errors, always run ALL three checks:
 
-1. `npm run style:write` - Format code with Prettier
-2. `npm run lint:fix` - Fix ESLint issues
+1. `npm run style:write` - Format code with Oxfmt
+2. `npm run lint:fix` - Fix Oxlint issues
 3. `npm run typecheck` - Check TypeScript types
 
-ESLint only checks code style/quality rules, NOT TypeScript type errors. You must run the TypeScript compiler separately to catch type-related issues.
+Oxlint only checks code style/quality rules, NOT TypeScript type errors. You must run the TypeScript compiler separately to catch type-related issues.
 
-The `typescript7` package is TypeScript 7. It builds and type checks the plugin. `typescript` stays on 6 for typescript-eslint, so call the compiler through `npm run typecheck`.
+`lint/` holds the Figma and Testing Library rules Oxlint doesn't include. `npm run lint` tests them.
 
 ### Testing
 
@@ -82,7 +82,7 @@ Layered architecture: Plugin (`src/plugin/`) &rarr; Scripts (`src/scripts/`) &ra
 - Font loading (Apple SF Pro) happens asynchronously
 - Test data mode available via `npm run watch:test` (injected at build time, no source code changes needed)
 - Chat rendering is optimized to prevent visual artifacts during assembly
-- ESLint configuration has been tuned for this codebase with appropriate rule exceptions
+- Oxlint configuration has been tuned for this codebase with appropriate rule exceptions
 
 ## Code Review Rules
 

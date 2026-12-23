@@ -1,6 +1,6 @@
 // figma.loadAllPagesAsync() is called in initializePlugin() (plugin/index.ts)
 // before any code in this file executes. The ESLint rule cannot verify this statically.
-/* eslint-disable @figma/figma-plugins/dynamic-page-find-method-advice */
+/* oxlint-disable figma/load-all-pages */
 import {
   THREAD_COMPONENT_SETS,
   COMPONENT_NAMES,

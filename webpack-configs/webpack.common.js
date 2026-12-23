@@ -15,8 +15,7 @@ module.exports = (env, argv) => ({
     rules: [
       {
         test: /\.tsx?$/,
-        // The typescript7 alias is TypeScript 7. The typescript package stays on 6 for ESLint.
-        use: { loader: 'ts-loader', options: { compiler: 'typescript7' } },
+        use: 'ts-loader',
         exclude: /node_modules/,
       },
       {

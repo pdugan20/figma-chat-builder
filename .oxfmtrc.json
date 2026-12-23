@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "trailingComma": "es5",
+  "singleQuote": true,
+  "jsxSingleQuote": true,
+  "printWidth": 120,
+  "tabWidth": 2,
+  "bracketSpacing": true,
+  "arrowParens": "always",
+  "sortPackageJson": false,
+  "sortTailwindcss": {
+    "stylesheet": "./src/ui/styles/app.css"
+  },
+  "ignorePatterns": [
+    "node_modules/",
+    "package.json",
+    "package-lock.json",
+    "yarn.lock",
+    "dist/",
+    "build/",
+    "coverage/",
+    ".cache/",
+    ".eslintcache",
+    ".stylelintcache",
+    ".idea/",
+    ".vscode/",
+    "*.sublime-*",
+    "CHANGELOG.md",
+    "renovate.json",
+    ".github/dependabot.yml"
+  ]
+}

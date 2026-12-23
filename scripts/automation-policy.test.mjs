@@ -605,8 +605,8 @@ test('writer and floating run bodies fail closed', () => {
   const fixtures = [
     ['latest lint', '      run: npx claude-code-lint@latest\n'],
     ['unapproved npx', '      run: npx some-tool --yes\n'],
-    ['prettier write', '      run: npm run style:write\n'],
-    ['eslint fix', '      run: npx eslint . --fix\n'],
+    ['format write', '      run: npm run style:write\n'],
+    ['lint fix', '      run: npm run lint:fix\n'],
     ['markdownlint fix', '      run: npm run lint:md:fix\n'],
   ];
   for (const [name, line] of fixtures) {
@@ -621,9 +621,9 @@ test('every workflow matches its approved ordered run-body list', () => {
 });
 
 // The allowlist above only sees `npm run typecheck`, so the script itself is pinned too.
-test('the type check script runs only the TypeScript 7 compiler', () => {
+test('the type check script runs only the TypeScript compiler', () => {
   const { scripts } = JSON.parse(read('package.json'));
-  assert.equal(scripts.typecheck, 'node node_modules/typescript7/bin/tsc --noEmit --skipLibCheck');
+  assert.equal(scripts.typecheck, 'tsc --noEmit --skipLibCheck');
   assert.equal(scripts.pretypecheck, undefined);
   assert.equal(scripts.posttypecheck, undefined);
 });
@@ -647,8 +647,8 @@ test('every workflow action is on the identity allowlist', () => {
 test('ci.yml run-body smuggling fails closed', () => {
   const source = read('.github/workflows/ci.yml');
   const fixtures = {
-    'eslint step deletion': source.replace('      - name: Run ESLint\n        run: npm run lint\n\n', ''),
-    'eslint step neutering': source.replace('run: npm run lint\n', 'run: echo skip-eslint\n'),
+    'lint step deletion': source.replace('      - name: Run Oxlint\n        run: npm run lint\n\n', ''),
+    'lint step neutering': source.replace('run: npm run lint\n', 'run: echo skip-lint\n'),
     'script indirection': source.replace('run: npm run build', 'run: bash dev-scripts/check-all.sh'),
     'block-scalar smuggling': source.replace(
       'run: npm run build',
@@ -751,8 +751,8 @@ test('ci.yml gate reordering and removal fail closed', () => {
         ''
       )
       .replace(
-        '      - name: Run Prettier check\n',
-        `      - name: Verify dependency automation policy\n        run: ${policyStep}\n\n      - name: Run Prettier check\n`
+        '      - name: Run Oxfmt check\n',
+        `      - name: Verify dependency automation policy\n        run: ${policyStep}\n\n      - name: Run Oxfmt check\n`
       ),
     'token widening': source.replace('permissions:\n  contents: read', 'permissions:\n  contents: write'),
   };

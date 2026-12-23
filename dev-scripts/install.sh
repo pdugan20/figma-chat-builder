@@ -57,12 +57,12 @@ npm install
 echo "🔍 Running code quality checks..."
 
 # Format code
-echo "  • Running Prettier..."
-npm run style:write || { echo "❌ Prettier failed"; exit 1; }
+echo "  • Running Oxfmt..."
+npm run style:write || { echo "❌ Oxfmt failed"; exit 1; }
 
 # Lint code
-echo "  • Running ESLint..."
-npm run lint:fix || { echo "❌ ESLint failed"; exit 1; }
+echo "  • Running Oxlint..."
+npm run lint:fix || { echo "❌ Oxlint failed"; exit 1; }
 
 # Type check
 echo "  • Running TypeScript type check..."
