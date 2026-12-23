@@ -8,7 +8,7 @@ echo "================================="
 echo ""
 
 # Format code
-echo "[STEP 1/5] Running Prettier..."
+echo "[STEP 1/5] Running Oxfmt..."
 npm run style:write
 
 # Lint markdown
@@ -16,7 +16,7 @@ echo "[STEP 2/5] Running markdownlint..."
 npm run lint:md:fix
 
 # Lint code
-echo "[STEP 3/5] Running ESLint..."
+echo "[STEP 3/5] Running Oxlint..."
 npm run lint:fix
 
 # Type check

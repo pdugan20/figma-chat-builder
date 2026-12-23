@@ -1,4 +1,4 @@
-/* eslint-disable testing-library/no-node-access -- loading the built HTML page needs direct DOM access */
+/* oxlint-disable local/no-restricted-syntax -- loading the built HTML page needs direct DOM access */
 import fs from 'node:fs';
 import path from 'node:path';
 import { screen, waitFor } from '@testing-library/react';

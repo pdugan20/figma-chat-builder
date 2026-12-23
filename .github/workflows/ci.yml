@@ -29,13 +29,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run Prettier check
+      - name: Run Oxfmt check
         run: npm run style:check
 
       - name: Run markdownlint
         run: npm run lint:md
 
-      - name: Run ESLint
+      - name: Run Oxlint
         run: npm run lint
 
       - name: Run TypeScript type check

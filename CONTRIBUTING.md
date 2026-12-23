@@ -134,8 +134,8 @@ npm run test:coverage # Generate coverage report
 
 Git hooks automatically run on every commit:
 
-- Prettier formatting
-- ESLint with auto-fix
+- Oxfmt formatting
+- Oxlint with auto-fix
 - markdownlint with auto-fix
 - TypeScript type checking
 - Vitest tests (only changed files)
@@ -147,16 +147,16 @@ Git hooks automatically run on every commit:
 - Explicit return types for exported functions
 - Handle null/undefined explicitly
 
-### ESLint
+### Oxlint
 
-- Airbnb style guide + TypeScript rules
-- Figma plugin-specific rules
-- Testing Library best practices
+- Recommended JavaScript, TypeScript and React rules
+- Figma plugin rules in `lint/figma.mjs`
+- Testing Library checks in test files
 
-### Prettier
+### Oxfmt
 
 - Automatic code formatting
-- Configured with Tailwind CSS plugin
+- Sorts Tailwind CSS classes
 
 ## Pull Request Process
 
@@ -187,7 +187,7 @@ Git hooks automatically run on every commit:
 
 All PRs must pass:
 
-- ESLint + Prettier checks
+- Oxlint + Oxfmt checks
 - TypeScript type checking
 - Vitest test suite with coverage thresholds
 - Markdown linting
