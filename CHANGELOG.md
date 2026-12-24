@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.1](https://github.com/pdugan20/figma-chat-builder/compare/v2.1.0...v2.1.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* check the required Node version in the setup script (PAT-468) ([#145](https://github.com/pdugan20/figma-chat-builder/issues/145)) ([7ee05b7](https://github.com/pdugan20/figma-chat-builder/commit/7ee05b71cd539e261088b85c820f7108b270c2d6))
+
 ## [2.1.0](https://github.com/pdugan20/figma-chat-builder/compare/v2.0.1...v2.1.0) (2026-11-26)
 
 
